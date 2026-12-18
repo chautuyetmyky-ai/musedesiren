@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muse de Siren — Nocturne Yule Chocobomb 2026</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#f7f1e3',
+            parchmentDark: '#ece0c7',
+            forest: '#1f2e24',
+            forestDark: '#16211a',
+            gold: '#c9973e',
+            goldLight: '#e6c27a',
+            crimson: '#7c2424',
+            crimsonDark: '#5d1919',
+            wood: '#332218',
+          },
+          fontFamily: {
+            serifMagic: ['"Cinzel"', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #1f2e24;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(201, 151, 62, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(124, 36, 36, 0.24), transparent 45%),
+        linear-gradient(180deg, #16211a 0%, #1f2e24 52%, #18241c 100%);
+      color: #332218;
+      min-height: 100vh;
+    }
+
+    .parchment-card {
+      background: linear-gradient(180deg, #fbf7ee 0%, #f7f1e3 60%, #eee2c9 100%);
+      border: 1px solid rgba(201, 151, 62, 0.58);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
+    }
+
+    .magic-btn {
+      background: linear-gradient(135deg, #7c2424 0%, #992d2d 50%, #7c2424 100%);
+      border: 1px solid #e6c27a;
+      color: #f7f1e3;
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+    .magic-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(124, 36, 36, 0.45);
+    }
+    .magic-btn:active {
+      transform: translateY(0);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #b8872f 0%, #deb45f 50%, #b8872f 100%);
+      color: #24160e;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .gold-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .gift-order-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef0c7 55%, #fde29e 100%);
+      border: 2px solid #c9973e;
+      box-shadow: 0 8px 22px rgba(201, 151, 62, 0.30);
+    }
+
+    /* Đảm bảo tuyệt đối mọi modal khi đóng đều không chắn click */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      padding: 1rem;
+    }
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .snow-dot {
+      position: fixed;
+      top: -10px;
+      background: rgba(255, 250, 235, 0.55);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) translateX(16px); }
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #16211a; }
+    ::-webkit-scrollbar-thumb { background: #c9973e; border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-wood">
+
+  <!-- Tuyết rơi nhẹ nền -->
+  <div id="snow-container" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+  <div class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-forestDark/95 backdrop-blur-md border-b border-gold/45 shadow-lg">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+        <!-- Góc trái: Tên quán (Bấm vào để nhập PIN 8386 mở Quản lý) -->
+        <button
+          type="button"
+          id="brand-secret-btn"
+          class="flex items-center gap-3 text-left group focus:outline-none cursor-pointer"
+          title="Muse de Siren"
+        >
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-crimson border-2 border-goldLight flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition">
+            <i class="fa-solid fa-wand-sparkles text-goldLight text-base sm:text-lg"></i>
+          </div>
+          <div>
+            <h1 class="font-serifMagic text-base sm:text-xl font-bold text-goldLight tracking-wider leading-tight group-hover:text-white transition">
+              Muse de Siren
+            </h1>
+            <p class="text-[10px] sm:text-xs text-parchment/80 tracking-widest uppercase">
+              Nocturne Yule 2026
+            </p>
+          </div>
+        </button>
+
+        <!-- Góc phải: Hướng dẫn dùng + Bật/Tắt âm thanh -->
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="header-guide-btn"
+            class="px-3 py-2 rounded-xl gold-btn text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm cursor-pointer"
+          >
+            <i class="fa-solid fa-mug-hot"></i>
+            <span class="hidden sm:inline">Hướng dẫn dùng Chocobomb</span>
+            <span class="sm:hidden">Hướng dẫn</span>
+          </button>
+
+          <button
+            type="button"
+            id="audio-toggle-btn"
+            class="px-3 py-2 rounded-xl bg-forest border border-gold/55 text-goldLight hover:bg-wood text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition shadow-sm cursor-pointer"
+            title="Bật/Tắt nhạc Noel & tiếng click"
+          >
+            <i id="audio-icon" class="fa-solid fa-volume-xmark"></i>
+            <span id="audio-label" class="hidden sm:inline">Âm thanh: Tắt</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+      <!-- ==================== TRANG ĐẶT HÀNG ==================== -->
+      <section id="view-order" class="space-y-6">
+
+        <!-- Banner giới thiệu -->
+        <div class="parchment-card rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden">
+          <div class="absolute top-3 left-4 text-gold/25 text-2xl sm:text-3xl pointer-events-none"><i class="fa-solid fa-star"></i></div>
+          <div class="absolute bottom-3 right-4 text-crimson/20 text-3xl sm:text-4xl pointer-events-none"><i class="fa-solid fa-holly-berry"></i></div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-forest text-goldLight tracking-wider uppercase mb-2.5">
+            Chocobomb Collection 2026
+          </span>
+          <h2 class="font-serifMagic text-2xl sm:text-3xl font-bold text-crimson mb-2">
+            Nocturne Yule Menu
+          </h2>
+          <p class="text-sm sm:text-base text-wood/85 max-w-2xl mx-auto">
+            Thả viên chocobomb vào sữa nóng, ngắm marshmallow tan chảy cùng hương vị mùa đông ấm áp từ <strong>Muse de Siren</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Cột trái: Menu 8 vị & Bảng giá -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="parchment-card rounded-2xl p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-4 pb-3 border-b border-gold/40">
+                <h3 class="font-serifMagic text-lg sm:text-xl font-bold text-wood flex items-center gap-2">
+                  <i class="fa-solid fa-book-open text-crimson"></i>
+                  Thực Đơn 8 Vị Chocobomb
+                </h3>
+                <span class="text-xs font-semibold text-wood/80 bg-parchmentDark px-2.5 py-1 rounded-full border border-gold/40">
+                  8 vị đặc biệt
+                </span>
+              </div>
+              <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+            </div>
+
+            <div class="parchment-card rounded-2xl p-5 sm:p-6">
+              <h3 class="font-serifMagic text-lg sm:text-xl font-bold text-wood flex items-center gap-2 mb-4 pb-2 border-b border-gold/40">
+                <i class="fa-solid fa-coins text-gold"></i>
+                Bảng Giá (PRICE)
+              </h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left border-collapse">
+                  <thead>
+                    <tr class="bg-forest text-goldLight">
+                      <th class="py-2.5 px-4 rounded-tl-lg font-serifMagic">BOX</th>
+                      <th class="py-2.5 px-4 text-center font-serifMagic">M</th>
+                      <th class="py-2.5 px-4 text-center rounded-tr-lg font-serifMagic">L</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gold/25">
+                    <tr class="bg-white/60">
+                      <td class="py-3 px-4 font-bold text-wood">1 viên</td>
+                      <td class="py-3 px-4 text-center text-wood/50 font-semibold">X</td>
+                      <td class="py-3 px-4 text-center font-bold text-crimson">38K</td>
+                    </tr>
+                    <tr class="bg-parchmentDark/50">
+                      <td class="py-3 px-4 font-bold text-wood">2 viên</td>
+                      <td class="py-3 px-4 text-center font-bold text-wood">60K</td>
+                      <td class="py-3 px-4 text-center font-bold text-crimson">75K</td>
+                    </tr>
+                    <tr class="bg-white/60">
+                      <td class="py-3 px-4 font-bold text-wood">4 viên</td>
+                      <td class="py-3 px-4 text-center font-bold text-wood">118K</td>
+                      <td class="py-3 px-4 text-center font-bold text-crimson">148K</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="mt-3 text-xs text-wood/80 italic flex items-center gap-1.5">
+                <i class="fa-solid fa-sparkles text-gold"></i>
+                Phụ phí trang trí thêm: <strong>+5.000đ / đơn</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Cột phải: Form Đặt Hàng -->
+          <div class="lg:col-span-5">
+            <form id="order-form" class="parchment-card rounded-2xl p-5 sm:p-6 space-y-4 lg:sticky lg:top-24">
+              <div class="border-b border-gold/40 pb-3">
+                <h3 class="font-serifMagic text-xl font-bold text-crimson flex items-center gap-2">
+                  <i class="fa-solid fa-feather-pointed"></i>
+                  Phiếu Đặt Hàng
+                </h3>
+                <p class="text-xs text-wood/75 mt-1">Điền thông tin để Siren giữ bánh cho cục vàng nhé!</p>
+              </div>
+
+              <!-- Thông tin khách hàng -->
+              <div class="space-y-3">
+                <div>
+                  <label for="cust-name" class="block text-sm font-semibold text-wood mb-1">
+                    Tên khách hàng <span class="text-crimson">*</span>
+                  </label>
+                  <input
+                    id="cust-name"
+                    type="text"
+                    required
+                    placeholder="Ví dụ: Minh Huy, Thanh Trúc..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-gold/55 focus:outline-none focus:ring-2 focus:ring-crimson/40 text-sm"
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="cust-class" class="block text-sm font-semibold text-wood mb-1">
+                      Lớp <span class="text-crimson">*</span>
+                    </label>
+                    <input
+                      id="cust-class"
+                      type="text"
+                      required
+                      placeholder="Ví dụ: 12S, 12V2..."
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-gold/55 focus:outline-none focus:ring-2 focus:ring-crimson/40 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label for="cust-phone" class="block text-sm font-semibold text-wood mb-1">
+                      Số điện thoại (Zalo) <span class="text-crimson">*</span>
+                    </label>
+                    <input
+                      id="cust-phone"
+                      type="tel"
+                      required
+                      placeholder="09xxxxxxxx"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-gold/55 focus:outline-none focus:ring-2 focus:ring-crimson/40 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <!-- Ngày lấy: CHỈ 23/12 và 24/12 -->
+                <div>
+                  <label class="block text-sm font-semibold text-wood mb-2">
+                    Ngày lấy <span class="text-crimson">*</span>
+                  </label>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      data-date="23/12"
+                      class="date-pill py-2.5 px-3 rounded-xl text-sm font-bold border border-gold/55 bg-white/85 text-wood hover:bg-parchmentDark transition cursor-pointer"
+                    >
+                      <i class="fa-regular fa-calendar mr-1.5"></i>23/12
+                    </button>
+                    <button
+                      type="button"
+                      data-date="24/12"
+                      class="date-pill py-2.5 px-3 rounded-xl text-sm font-bold border border-crimson bg-crimson text-parchment shadow-sm transition cursor-pointer"
+                    >
+                      <i class="fa-regular fa-calendar-check mr-1.5"></i>24/12
+                    </button>
+                  </div>
+                  <input type="hidden" id="cust-date" value="24/12" />
+                </div>
+              </div>
+
+              <!-- Chọn Box & Phối vị -->
+              <div class="bg-parchmentDark/70 rounded-xl p-3.5 border border-gold/45 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold text-wood flex items-center gap-1.5">
+                    <i class="fa-solid fa-box-open text-crimson"></i>
+                    Chọn Box &amp; Phối Vị
+                  </span>
+                  <span class="text-[11px] text-wood/70">Thêm được nhiều box</span>
+                </div>
+
+                <select id="box-type-select" class="w-full px-3 py-2 rounded-lg bg-white border border-gold/60 text-sm font-semibold text-wood focus:outline-none focus:ring-2 focus:ring-gold">
+                  <option value="1L">Box 1L — 38.000đ (1 viên L)</option>
+                  <option value="2M">Box 2M — 60.000đ (2 viên M)</option>
+                  <option value="2L" selected>Box 2L — 75.000đ (2 viên L)</option>
+                  <option value="4M">Box 4M — 118.000đ (4 viên M)</option>
+                  <option value="4L">Box 4L — 148.000đ (4 viên L)</option>
+                </select>
+
+                <div id="flavor-selectors" class="space-y-2"></div>
+
+                <button
+                  type="button"
+                  id="add-box-btn"
+                  class="w-full py-2.5 px-4 rounded-xl gold-btn font-bold text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                >
+                  <i class="fa-solid fa-plus-circle"></i>
+                  Thêm Box Này Vào Đơn
+                </button>
+              </div>
+
+              <!-- Giỏ hàng -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-sm font-semibold text-wood">
+                  <span>Các Box đã chọn (<span id="cart-box-count">0</span>)</span>
+                  <button type="button" id="clear-cart-btn" class="text-xs text-crimson hover:underline font-medium cursor-pointer">
+                    Xóa hết
+                  </button>
+                </div>
+                <div id="cart-items-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+              </div>
+
+              <!-- Banner logic tặng 1 viên Secret tự động -->
+              <div id="gift-promo-banner" class="hidden rounded-xl p-3.5 text-xs leading-relaxed border"></div>
+
+              <!-- Trang trí thêm -->
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white/80 border border-gold/45 cursor-pointer hover:bg-white transition">
+                <input id="extra-deco" type="checkbox" class="w-4 h-4 accent-crimson rounded cursor-pointer" />
+                <div class="flex-1">
+                  <p class="text-sm font-semibold text-wood">Trang trí thêm (+5.000đ)</p>
+                  <p class="text-xs text-wood/70">Thêm chi tiết vẽ / phụ kiện trang trí đặc biệt</p>
+                </div>
+                <span class="text-xs font-bold text-crimson">+5.000đ</span>
+              </label>
+
+              <!-- Ghi chú -->
+              <div>
+                <label for="cust-note" class="block text-sm font-semibold text-wood mb-1">
+                  Ghi chú
+                </label>
+                <textarea
+                  id="cust-note"
+                  rows="2"
+                  placeholder="Giao vào khoảng thời gian nào, ở đâu, dị ứng, đổi màu vỏ, trang trí thêm..."
+                  class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-gold/55 focus:outline-none focus:ring-2 focus:ring-crimson/40 text-sm resize-none"
+                ></textarea>
+              </div>
+
+              <!-- Tổng tiền & Nút đặt -->
+              <div class="pt-3 border-t border-gold/45 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-semibold text-wood/85">Tổng cộng tạm tính</span>
+                  <span id="order-total-display" class="font-serifMagic text-2xl font-bold text-crimson">0đ</span>
+                </div>
+                <button
+                  type="submit"
+                  id="submit-order-btn"
+                  class="w-full py-3.5 px-5 rounded-xl magic-btn font-serifMagic font-bold text-base tracking-wide flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                >
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  Gửi Đơn Đặt Hàng
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TRANG QUẢN LÝ & THỐNG KÊ (PIN: 8386) ==================== -->
+      <section id="view-admin" class="hidden space-y-6">
+
+        <!-- Thanh điều hướng Admin -->
+        <div class="parchment-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serifMagic text-xl font-bold text-crimson flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-gold"></i>
+              Quản Lý &amp; Thống Kê Đơn Hàng
+            </h2>
+            <p class="text-xs text-wood/75 mt-0.5">Khu vực dành riêng cho Siren (đã mở khóa bằng PIN 8386).</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="export-csv-btn"
+              class="px-3.5 py-2 rounded-xl bg-forest text-goldLight hover:bg-forestDark text-xs font-semibold border border-gold/45 transition flex items-center gap-1.5 cursor-pointer"
+            >
+              <i class="fa-solid fa-file-csv"></i>
+              Xuất CSV
+            </button>
+            <button
+              type="button"
+              id="back-to-order-btn"
+              class="px-4 py-2 rounded-xl gold-btn text-xs font-bold flex items-center gap-1.5 shadow-sm cursor-pointer"
+            >
+              <i class="fa-solid fa-arrow-left"></i>
+              Quay lại Trang Đặt Hàng
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI tổng quan -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="parchment-card rounded-2xl p-4">
+            <p class="text-[11px] font-semibold text-wood/70 uppercase tracking-wider">Tổng Đơn</p>
+            <p id="kpi-total-orders" class="font-serifMagic text-2xl font-bold text-wood mt-1">0</p>
+          </div>
+          <div class="parchment-card rounded-2xl p-4">
+            <p class="text-[11px] font-semibold text-wood/70 uppercase tracking-wider">Tổng Viên Đặt</p>
+            <p id="kpi-ordered-balls" class="font-serifMagic text-2xl font-bold text-crimson mt-1">0</p>
+            <p id="kpi-balls-breakdown" class="text-[11px] text-wood/70">0 L • 0 M</p>
+          </div>
+          <div class="parchment-card rounded-2xl p-4 border-2 border-gold bg-amber-50">
+            <p class="text-[11px] font-semibold text-wood/70 uppercase tracking-wider">Tổng Viên Tặng</p>
+            <p id="kpi-gift-balls" class="font-serifMagic text-2xl font-bold text-gold mt-1">0</p>
+            <p id="kpi-total-make" class="text-[11px] text-wood/70">Tổng làm: 0 viên</p>
+          </div>
+          <div class="parchment-card rounded-2xl p-4">
+            <p class="text-[11px] font-semibold text-wood/70 uppercase tracking-wider">Tổng Doanh Thu</p>
+            <p id="kpi-total-revenue" class="font-serifMagic text-xl sm:text-2xl font-bold text-forest mt-1">0đ</p>
+          </div>
+        </div>
+
+        <!-- Bảng thống kê số lượng từng vị & size -->
+        <div class="parchment-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-gold/40">
+            <div>
+              <h3 class="font-serifMagic text-lg font-bold text-wood flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-crimson"></i>
+                Thống Kê Số Lượng Từng Vị &amp; Size
+              </h3>
+              <p class="text-xs text-wood/70">Chưa tính các viên Secret tặng kèm.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="stats-date-filter" class="text-xs font-semibold text-wood">Lọc ngày lấy:</label>
+              <select id="stats-date-filter" class="px-3 py-1.5 rounded-lg bg-white border border-gold/60 text-xs font-semibold text-wood">
+                <option value="ALL">Tất cả</option>
+                <option value="23/12">23/12</option>
+                <option value="24/12">24/12</option>
+                <option value="Chưa chốt">Chưa chốt</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-forest text-goldLight">
+                  <th class="py-2.5 px-4 rounded-tl-lg font-serifMagic">Vị Chocobomb</th>
+                  <th class="py-2.5 px-4 text-center font-serifMagic">Size L</th>
+                  <th class="py-2.5 px-4 text-center font-serifMagic">Size M</th>
+                  <th class="py-2.5 px-4 text-center rounded-tr-lg font-serifMagic">Tổng</th>
+                </tr>
+              </thead>
+              <tbody id="flavor-summary-tbody" class="divide-y divide-gold/25"></tbody>
+              <tfoot id="flavor-summary-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Danh sách đơn hàng dạng Thẻ (Card Grid) -->
+        <div class="parchment-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-gold/40">
+            <h3 class="font-serifMagic text-lg font-bold text-wood flex items-center gap-2">
+              <i class="fa-solid fa-address-card text-crimson"></i>
+              Danh Sách Đơn Hàng Chi Tiết
+            </h3>
+            <span class="text-xs text-wood/75 italic">Đơn có <strong class="text-crimson">Tặng quà</strong> sẽ nổi bật viền vàng ánh kim</span>
+          </div>
+
+          <!-- Bộ lọc -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-wood/50 text-xs"></i>
+              <input
+                id="search-customer"
+                type="text"
+                placeholder="Tìm tên khách, lớp, SĐT..."
+                class="w-full pl-8 pr-3 py-2 rounded-lg bg-white border border-gold/55 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold"
+              />
+            </div>
+            <select id="filter-order-date" class="px-3 py-2 rounded-lg bg-white border border-gold/55 text-xs sm:text-sm font-medium text-wood">
+              <option value="ALL">Ngày lấy: Tất cả</option>
+              <option value="23/12">Ngày lấy: 23/12</option>
+              <option value="24/12">Ngày lấy: 24/12</option>
+              <option value="Chưa chốt">Ngày lấy: Chưa chốt</option>
+            </select>
+            <select id="filter-order-status" class="px-3 py-2 rounded-lg bg-white border border-gold/55 text-xs sm:text-sm font-medium text-wood">
+              <option value="ALL">Trạng thái: Tất cả</option>
+              <option value="Chờ xác nhận">Chờ xác nhận</option>
+              <option value="Đang làm">Đang làm</option>
+              <option value="Đã giao">Đã giao</option>
+              <option value="Đã thanh toán">Đã thanh toán</option>
+            </select>
+          </div>
+
+          <!-- Lưới thẻ đơn hàng -->
+          <div id="orders-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER LIÊN HỆ ==================== -->
+    <footer class="mt-auto py-6 px-4 text-center text-xs sm:text-sm text-parchment/90 border-t border-gold/35 bg-forestDark/90">
+      <p class="font-serifMagic text-base tracking-wider text-goldLight font-bold">Muse de Siren — Nocturne Yule 2026</p>
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <span><i class="fa-brands fa-instagram text-goldLight mr-1.5"></i>IG: <strong>@muse.de_siren</strong></span>
+        <span><i class="fa-brands fa-facebook text-goldLight mr-1.5"></i>FB: <strong>Mỹ Kỳ (miKi)</strong></span>
+        <span><i class="fa-solid fa-phone text-goldLight mr-1.5"></i>Zalo: <strong>0948844936</strong></span>
+      </div>
+      <p class="mt-2.5 text-[11px] text-parchment/65">Chúc các cục vàng một mùa Giáng Sinh ấm áp và ngọt ngào ❄️</p>
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL: HƯỚNG DẪN DÙNG CHOCOBOMB ==================== -->
+  <div id="guide-modal" class="modal-backdrop hidden">
+    <div class="parchment-card rounded-2xl max-w-lg w-full p-6 space-y-4 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" data-close-modal="guide-modal" class="absolute top-4 right-4 text-wood/60 hover:text-crimson text-xl cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center pb-2 border-b border-gold/40">
+        <div class="w-12 h-12 rounded-full bg-crimson text-goldLight mx-auto flex items-center justify-center text-xl mb-2 border border-gold">
+          <i class="fa-solid fa-mug-hot"></i>
+        </div>
+        <h3 class="font-serifMagic text-lg sm:text-xl font-bold text-crimson">
+          Hướng dẫn sử dụng Chocobomb 1 cách trọn vẹn nhì (theo Siren :3)
+        </h3>
+      </div>
+
+      <div class="space-y-3 text-sm text-wood leading-relaxed">
+        <div class="bg-white/80 rounded-xl p-4 border border-gold/35">
+          <p class="font-bold text-forest mb-2"><i class="fa-solid fa-basket-shopping mr-1.5 text-gold"></i>Cần chuẩn bị:</p>
+          <ul class="space-y-1.5 list-disc list-inside">
+            <li>Chocobomb</li>
+            <li>1 bịch sữa tươi KHÔNG đường hoặc ÍT đường (Siren hay dùng không đường)</li>
+            <li>1 cốc sứ hoặc 1 ly thuỷ tinh chịu nhiệt</li>
+          </ul>
+        </div>
+
+        <div class="bg-white/80 rounded-xl p-4 border border-gold/35">
+          <p class="font-bold text-crimson mb-2"><i class="fa-solid fa-wand-sparkles mr-1.5 text-gold"></i>Các bước để pha 1 ly chocobomb:</p>
+          <ul class="space-y-2">
+            <li><strong>Bước 1:</strong> Làm nóng sữa (Không cần sôi, ấm ấm thui là oke) bằng lò vi sóng hoặc bếp</li>
+            <li><strong>Bước 2:</strong> Thả viên chocobomb CẨN THẬN (kẻo bỏng tay nhé cục dàng). Sau đó chờ chocobomb làm một “cú nổ” thiệt lớn (nó hong có nổ thiệt đâu nha đừng có sợ)</li>
+            <li><strong>Bước 3:</strong> Khuấy đều đến khi các viên marshmallow tan chảy rồi thưởng thức &lt;3</li>
+          </ul>
+        </div>
+      </div>
+
+      <button type="button" data-close-modal="guide-modal" class="w-full py-2.5 rounded-xl gold-btn font-bold text-sm cursor-pointer">
+        Đã hiểu rồi nè!
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: NHẬP MẬT KHẨU QUẢN LÝ (8386) ==================== -->
+  <div id="pin-modal" class="modal-backdrop hidden">
+    <div class="parchment-card rounded-2xl max-w-xs w-full p-6 space-y-4 text-center">
+      <div class="w-12 h-12 rounded-full bg-forest text-goldLight mx-auto flex items-center justify-center text-xl border border-gold">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <div>
+        <h3 class="font-serifMagic text-lg font-bold text-wood">Khu Vực Quản Lý</h3>
+        <p class="text-xs text-wood/75 mt-1">Nhập mật khẩu 4 số để mở trang thống kê:</p>
+      </div>
+      <input
+        id="pin-input"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="• • • •"
+        class="w-full text-center tracking-[0.5em] text-2xl font-bold py-2.5 rounded-xl bg-white border border-gold/65 focus:outline-none focus:ring-2 focus:ring-crimson/40"
+      />
+      <p id="pin-error" class="hidden text-xs font-semibold text-crimson">Mật khẩu chưa đúng, thử lại nhé!</p>
+      <div class="flex gap-2">
+        <button type="button" data-close-modal="pin-modal" class="flex-1 py-2 rounded-xl bg-white border border-gold/50 text-wood font-semibold text-sm cursor-pointer">
+          Đóng
+        </button>
+        <button type="button" id="pin-submit-btn" class="flex-1 py-2 rounded-xl magic-btn font-bold text-sm cursor-pointer">
+          Mở Khóa
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ĐẶT HÀNG THÀNH CÔNG ==================== -->
+  <div id="order-success-modal" class="modal-backdrop hidden">
+    <div class="parchment-card rounded-2xl max-w-md w-full p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-full bg-emerald-600 text-white mx-auto flex items-center justify-center text-3xl shadow-lg border-4 border-emerald-200 mb-3">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3 class="font-serifMagic text-xl font-bold text-emerald-800">Đặt Hàng Thành Công!</h3>
+        <p class="text-sm font-semibold text-crimson mt-1.5">
+          Siren cảm ơn các cục vàng vì đã ủng hộ chúng tớ &lt;3333
+        </p>
+      </div>
+
+      <div class="bg-amber-100 border border-amber-400 text-amber-900 rounded-xl px-3.5 py-2 text-xs font-bold text-center">
+        <i class="fa-solid fa-camera mr-1.5"></i>Hãy chụp màn hình lại đơn hàng này nhé!
+      </div>
+
+      <div id="modal-order-summary" class="bg-white/85 rounded-xl p-4 border border-gold/45 text-sm space-y-2 text-wood"></div>
+
+      <button type="button" data-close-modal="order-success-modal" class="w-full py-3 rounded-xl magic-btn font-serifMagic font-bold text-sm tracking-wide cursor-pointer">
+        Xong
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SỬA ĐƠN HÀNG ==================== -->
+  <div id="edit-order-modal" class="modal-backdrop hidden">
+    <div class="parchment-card rounded-2xl max-w-2xl w-full p-5 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto relative">
+      <button type="button" data-close-modal="edit-order-modal" class="absolute top-4 right-4 text-wood/60 hover:text-crimson text-xl cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="pb-3 border-b border-gold/40">
+        <h3 class="font-serifMagic text-lg sm:text-xl font-bold text-crimson flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square text-gold"></i>
+          Chỉnh Sửa Đơn Hàng
+          <span id="edit-order-code" class="text-wood text-xs font-sans font-bold bg-parchmentDark px-2 py-0.5 rounded-lg"></span>
+        </h3>
+        <p class="text-xs text-wood/75 mt-1">Chỉnh sửa thông tin, box/vị, quà tặng hoặc trạng thái. Tổng tiền tự động cập nhật.</p>
+      </div>
+
+      <form id="edit-order-form" class="space-y-4">
+        <input type="hidden" id="edit-order-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="edit-cust-name" class="block text-xs font-bold text-wood mb-1">Tên khách hàng <span class="text-crimson">*</span></label>
+            <input id="edit-cust-name" type="text" required class="w-full px-3 py-2 rounded-xl bg-white border border-gold/55 text-sm" />
+          </div>
+          <div>
+            <label for="edit-cust-class" class="block text-xs font-bold text-wood mb-1">Lớp</label>
+            <input id="edit-cust-class" type="text" placeholder="12S, 12V2..." class="w-full px-3 py-2 rounded-xl bg-white border border-gold/55 text-sm" />
+          </div>
+          <div>
+            <label for="edit-cust-phone" class="block text-xs font-bold text-wood mb-1">SĐT Zalo</label>
+            <input id="edit-cust-phone" type="tel" placeholder="09xxxxxxxx" class="w-full px-3 py-2 rounded-xl bg-white border border-gold/55 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="edit-pickup-date" class="block text-xs font-bold text-wood mb-1">Ngày lấy</label>
+              <select id="edit-pickup-date" class="w-full px-2.5 py-2 rounded-xl bg-white border border-gold/55 text-sm font-semibold text-wood">
+                <option value="23/12">23/12</option>
+                <option value="24/12">24/12</option>
+                <option value="Chưa chốt">Chưa chốt</option>
+              </select>
+            </div>
+            <div>
+              <label for="edit-order-status" class="block text-xs font-bold text-wood mb-1">Trạng thái</label>
+              <select id="edit-order-status" class="w-full px-2.5 py-2 rounded-xl bg-white border border-gold/55 text-sm font-semibold text-wood">
+                <option value="Chờ xác nhận">Chờ xác nhận</option>
+                <option value="Đang làm">Đang làm</option>
+                <option value="Đã giao">Đã giao</option>
+                <option value="Đã thanh toán">Đã thanh toán</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-parchmentDark/65 rounded-xl p-3.5 border border-gold/45 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-sm font-bold text-wood">
+              <i class="fa-solid fa-boxes-stacked text-crimson mr-1"></i>
+              Các Box trong đơn (<span id="edit-box-count">0</span>)
+            </span>
+            <button type="button" id="edit-add-box-btn" class="px-3 py-1.5 rounded-lg gold-btn text-xs font-bold flex items-center gap-1 cursor-pointer">
+              <i class="fa-solid fa-plus"></i> Thêm Box mới
+            </button>
+          </div>
+          <div id="edit-boxes-container" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white/85 border border-gold/45 cursor-pointer">
+            <input id="edit-extra-deco" type="checkbox" class="w-4 h-4 accent-crimson rounded" />
+            <div>
+              <p class="text-xs font-bold text-wood">Trang trí thêm (+5.000đ)</p>
+              <p class="text-[11px] text-wood/70">Tự cộng 5K vào tổng đơn</p>
+            </div>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-amber-50 border border-gold/70 cursor-pointer">
+            <input id="edit-gift-toggle" type="checkbox" class="w-4 h-4 accent-crimson rounded" />
+            <div>
+              <p class="text-xs font-bold text-crimson">🎁 Tặng 1 viên Secret</p>
+              <p class="text-[11px] text-wood/70">Đánh dấu nổi bật đơn có quà</p>
+            </div>
+          </label>
+        </div>
+
+        <div>
+          <label for="edit-cust-note" class="block text-xs font-bold text-wood mb-1">Ghi chú</label>
+          <textarea id="edit-cust-note" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-gold/55 text-sm resize-none"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-gold/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-wood/75 block">Tổng tiền tự động tính</span>
+            <span id="edit-order-total-display" class="font-serifMagic text-2xl font-bold text-crimson">0đ</span>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" data-close-modal="edit-order-modal" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-white border border-gold/50 text-wood font-semibold text-sm cursor-pointer">
+              Hủy
+            </button>
+            <button type="submit" id="save-edit-btn" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl magic-btn font-serifMagic font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-floppy-disk"></i> Lưu thay đổi
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: XÁC NHẬN XÓA ĐƠN ==================== -->
+  <div id="delete-confirm-modal" class="modal-backdrop hidden">
+    <div class="parchment-card rounded-2xl max-w-sm w-full p-6 space-y-4 text-center">
+      <div class="w-12 h-12 rounded-full bg-crimson/15 text-crimson mx-auto flex items-center justify-center text-xl">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="font-serifMagic text-lg font-bold text-wood">Xác nhận xóa đơn hàng?</h3>
+      <p id="delete-modal-text" class="text-xs text-wood/75"></p>
+      <div class="flex gap-2">
+        <button type="button" data-close-modal="delete-confirm-modal" class="flex-1 py-2 rounded-xl bg-white border border-gold/50 text-wood font-semibold text-sm cursor-pointer">
+          Hủy
+        </button>
+        <button id="confirm-delete-btn" type="button" class="flex-1 py-2 rounded-xl bg-crimson text-parchment font-bold text-sm hover:bg-crimsonDark cursor-pointer">
+          Xóa Đơn
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden bg-forestDark text-goldLight px-4 py-3 rounded-xl shadow-xl border border-gold/60 text-sm font-medium items-center gap-2">
+    <i class="fa-solid fa-bell"></i>
+    <span id="toast-msg">Thông báo</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const ADMIN_PIN = '8386';
+    const STORAGE_KEY = 'muse_de_siren_orders_2026_v2';
+
+    const FLAVORS = [
+      { id: 'hedwig', name: 'Hedwig Letter', desc: 'Chocolate trắng, oreo, cacao và kẹo marshmallow', color: '#E2E8F0', icon: 'fa-envelope-open-text' },
+      { id: 'platform', name: 'Platform 9¾', desc: 'Chocolate đen, cacao đậm vị và kẹo marshmallow', color: '#7c2424', icon: 'fa-train' },
+      { id: 'gryffindor', name: 'Gryffindor', desc: 'Chocolate trắng, cà phê đậm, cacao và kẹo marshmallow', color: '#B91C1C', icon: 'fa-shield-halved' },
+      { id: 'ravenclaw', name: 'Ravenclaw', desc: 'Chocolate trắng, sauce earl grey, cacao và kẹo marshmallow', color: '#1D4ED8', icon: 'fa-feather' },
+      { id: 'sortinghat', name: 'The Sorting Hat', desc: 'Chocolate đen, sauce tiramisu và kẹo marshmallow', color: '#78350F', icon: 'fa-hat-wizard' },
+      { id: 'butterbeer', name: 'Butterbeer', desc: 'Chocolate trắng, sauce butterscotch và kẹo marshmallow', color: '#CA8A04', icon: 'fa-beer-mug-empty' },
+      { id: 'slytherin', name: 'Slytherin', desc: 'Chocolate trắng, matcha blend và kẹo marshmallow', color: '#1f2e24', icon: 'fa-leaf' },
+      { id: 'hufflepuff', name: 'Hufflepuff', desc: 'Chocolate trắng, mật ong, quế nóng ấm, cacao và kẹo marshmallow', color: '#D97706', icon: 'fa-sun' }
+    ];
+
+    const BOX_CONFIG = {
+      '1L': { label: 'Box 1L', count: 1, size: 'L', price: 38000 },
+      '2M': { label: 'Box 2M', count: 2, size: 'M', price: 60000 },
+      '2L': { label: 'Box 2L', count: 2, size: 'L', price: 75000 },
+      '4M': { label: 'Box 4M', count: 4, size: 'M', price: 118000 },
+      '4L': { label: 'Box 4L', count: 4, size: 'L', price: 148000 }
+    };
+
+    // 14 đơn hàng hiện tại (tổng 47 viên khách đặt + 2 viên tặng = 49 viên)
+    const INITIAL_ORDERS = [
+      {
+        orderCode: 'MS-001',
+        customerName: 'Minh Huy',
+        className: '',
+        phone: '',
+        pickupDate: '24/12',
+        boxes: [{ type: '2L', label: 'Box 2L', size: 'L', price: 75000, items: ['Slytherin', 'Ravenclaw'] }],
+        extraDeco: true,
+        note: 'Đổi Slytherin thành vỏ hồng, trang trí thêm (+5K)',
+        giftCount: 0,
+        totalPrice: 80000,
+        status: 'Chờ xác nhận',
+        createdAt: 1703000001000
+      },
+      {
+        orderCode: 'MS-002',
+        customerName: 'Thanh Phát',
+        className: '',
+        phone: '',
+        pickupDate: '23/12',
+        boxes: [
+          { type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['Ravenclaw'] },
+          { type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['Ravenclaw'] },
+          { type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['Slytherin'] },
+          { type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['Hufflepuff'] },
+          { type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['Hedwig Letter'] },
+          { type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['The Sorting Hat'] }
+        ],
+        extraDeco: false,
+        note: '1v/box, có tặng 1 viên',
+        giftCount: 1,
+        totalPrice: 228000,
+        status: 'Chờ xác nhận',
+        createdAt: 1703000002000
+      },
+      {
+        orderCode: 'MS-003',
+        customerName: 'Trí Thành',
+        className: '',
+        phone: '',
+        pickupDate: 'Chưa chốt',
+        boxes: [{ type: '2M', label: 'Box 2M', size: 'M', price: 60000, items: ['Platform 9¾', 'Ravenclaw'] }],
+        extraDeco: false,
+        note: '',
+        giftCount: 0,
+        totalPrice: 60000,
+        status: 'Chờ xác nhận',
+        createdAt: 1703000003000
+      },
+      {
+        orderCode: 'MS-004',
+        customerName: 'Hải Vy',
+        className: '',
+        phone: '',
+        pickupDate: 'Chưa chốt',
+        boxes: [
+          { type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['Platform 9¾'] },
+          { type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['Slytherin'] }
+        ],
+        extraDeco: false,
+        note: '1v/box',
+        giftCount: 0,
+        totalPrice: 76000,
+        status: 'Chờ xác nhận',
+        createdAt: 1703000004000
+      },
+      {
+        orderCode: 'MS-005',
+        customerName: 'Linh Chi',
+        className: '',
+        phone: '',
+        pickupDate: 'Chưa chốt',
+        boxes: [
+          { type: '2M', label: 'Box 2M', size: 'M', price: 60000, items: ['Slytherin', 'Platform 9¾'] },
+          { type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['Slytherin'] },
+          { type: '2M', label: 'Box 2M', size: 'M', price: 60000, items: ['Hedwig Letter', 'The Sorting Hat'] },
+          { type: '2M', label: 'Box 2M', size: 'M', price: 60000, items: ['The Sorting Hat', 'Gryffindor'] }
+        ],
+        extraDeco: false,
+        note: 'Có tặng 1 viên',
+        giftCount: 1,
+        totalPrice: 218000,
+        status: 'Chờ xác nhận',
+        createdAt: 1703000005000
+      },
+      {
+        orderCode: 'MS-006',
+        customerName: 'Bảo Nghi',
+        className: '',
+        phone: '',
+        pickupDate: 'Chưa chốt',
+        boxes: [{ type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['Hedwig Letter'] }],
+        extraDeco: false,
+        note: '',
+        giftCount: 0,
+        totalPrice: 38000,
+        status: 'Chờ xác nhận',
+        createdAt: 1703000006000
+      },
+      {
+        orderCode: 'MS-007',
+        customerName: 'Quốc Anh',
+        className: '',
+        phone: '',
+        pickupDate: '24/12',
+        boxes: [{ type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['Slytherin'] }],
+        extraDeco: false,
+        note: '',
+        giftCount: 0,
+        totalPrice: 38000,
+        status: 'Chờ xác nhận',
+        createdAt: 1703000007000
+      },
+      {
+        orderCode: 'MS-008',
+        customerName: 'Thanh Mai',
+        className: '',
+        phone: '',
+        pickupDate: '23/12',
+        boxes: [{ type: '2M', label: 'Box 2M', size: 'M', price: 60000, items: ['Platform 9¾', 'Slytherin'] }],
+        extraDeco: false,
+        note: '',
+        giftCount: 0,
+        totalPrice: 60000,
+        status: 'Chờ xác nhận',
+        createdAt: 1703000008000
+      },
+      {
+        orderCode: 'MS-009',
+        customerName: 'Tnhi',
+        className: '',
+        phone: '',
+        pickupDate: '24/12',
+        boxes: [
+          { type: '2L', label: 'Box 2L', size: 'L', price: 75000, items: ['Slytherin', 'Hufflepuff'] },
+          { type: '4L', label: 'Box 4L', size: 'L', price: 148000, items: ['Slytherin', 'Hufflepuff', 'Platform 9¾', 'The Sorting Hat'] }
+        ],
+        extraDeco: false,
+        note: '',
+        giftCount: 0,
+        totalPrice: 223000,
+        status: 'Chờ xác nhận',
+        createdAt: 1703000009000
+      },
+      {
+        orderCode: 'MS-010',
+        customerName: 'Thanh Trúc',
+        className: '12S',
+        phone: '',
+        pickupDate: '24/12',
+        boxes: [
+          { type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['Slytherin'] },
+          { type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['Slytherin'] },
+          { type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['Platform 9¾'] },
+          { type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['The Sorting Hat'] }
+        ],
+        extraDeco: false,
+        note: '1v/box',
+        giftCount: 0,
+        totalPrice: 152000,
+        status: 'Chờ xác nhận',
+        createdAt: 1703000010000
+      },
+      {
+        orderCode: 'MS-011',
+        customerName: 'Hngoc',
+        className: '12V2',
+        phone: '',
+        pickupDate: 'Chưa chốt',
+        boxes: [
+          { type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['Slytherin'] },
+          { type: '2M', label: 'Box 2M', size: 'M', price: 60000, items: ['Gryffindor', 'The Sorting Hat'] }
+        ],
+        extraDeco: false,
+        note: '',
+        giftCount: 0,
+        totalPrice: 98000,
+        status: 'Chờ xác nhận',
+        createdAt: 1703000011000
+      },
+      {
+        orderCode: 'MS-012',
+        customerName: 'Mai Anh',
+        className: '12V2',
+        phone: '',
+        pickupDate: 'Chưa chốt',
+        boxes: [{ type: '1L', label: 'Box 1L', size: 'L', price: 38000, items: ['Butterbeer'] }],
+        extraDeco: false,
+        note: '',
+        giftCount: 0,
+        totalPrice: 38000,
+        status: 'Chờ xác nhận',
+        createdAt: 1703000012000
+      },
+      {
+        orderCode: 'MS-013',
+        customerName: 'Thiện Hiếu',
+        className: '',
+        phone: '',
+        pickupDate: '24/12',
+        boxes: [{ type: '2M', label: 'Box 2M', size: 'M', price: 60000, items: ['Hedwig Letter', 'Platform 9¾'] }],
+        extraDeco: false,
+        note: '',
+        giftCount: 0,
+        totalPrice: 60000,
+        status: 'Chờ xác nhận',
+        createdAt: 1703000013000
+      },
+      {
+        orderCode: 'MS-014',
+        customerName: 'Bảo Tiền',
+        className: '',
+        phone: '',
+        pickupDate: 'Chưa chốt',
+        boxes: [
+          { type: '4L', label: 'Box 4L', size: 'L', price: 148000, items: ['Hedwig Letter', 'Platform 9¾', 'Gryffindor', 'Ravenclaw'] },
+          { type: '4L', label: 'Box 4L', size: 'L', price: 148000, items: ['Hufflepuff', 'Slytherin', 'The Sorting Hat', 'Butterbeer'] }
+        ],
+        extraDeco: false,
+        note: 'Mỗi thứ 1 viên L (8v L)',
+        giftCount: 0,
+        totalPrice: 296000,
+        status: 'Chờ xác nhận',
+        createdAt: 1703000014000
+      }
+    ];
+
+    // ==================== WEB AUDIO API: NHẠC NOEL & CLICK ====================
+    let audioCtx = null;
+    let audioEnabled = false;
+    let musicTimer = null;
+    let noteIndex = 0;
+
+    const JINGLE_BELLS = [
+      [659.25, 0.5], [659.25, 0.5], [659.25, 1],
+      [659.25, 0.5], [659.25, 0.5], [659.25, 1],
+      [659.25, 0.5], [783.99, 0.5], [523.25, 0.75], [587.33, 0.25], [659.25, 1.5],
+      [0, 0.5],
+      [698.46, 0.5], [698.46, 0.5], [698.46, 0.75], [698.46, 0.25],
+      [698.46, 0.5], [659.25, 0.5], [659.25, 0.5], [659.25, 0.5],
+      [659.25, 0.5], [587.33, 0.5], [587.33, 0.5], [659.25, 0.5],
+      [587.33, 1], [783.99, 1]
+    ];
+
+    function ensureAudioCtx() {
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    function playClick() {
+      if (!audioEnabled) return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(520, now + 0.04);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      } catch (e) {}
+    }
+
+    function playBellNote(freq, dur = 0.5) {
+      if (!audioEnabled || !audioCtx || freq === 0) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.055, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      } catch (e) {}
+    }
+
+    function startMusicBox() {
+      stopMusicBox();
+      noteIndex = 0;
+      const tick = () => {
+        if (!audioEnabled) return;
+        const [freq, beats] = JINGLE_BELLS[noteIndex];
+        playBellNote(freq, beats * 0.6);
+        noteIndex = (noteIndex + 1) % JINGLE_BELLS.length;
+        musicTimer = setTimeout(tick, beats * 420);
+      };
+      tick();
+    }
+
+    function stopMusicBox() {
+      if (musicTimer) {
+        clearTimeout(musicTimer);
+        musicTimer = null;
+      }
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const icon = document.getElementById('audio-icon');
+      const label = document.getElementById('audio-label');
+      if (audioEnabled) {
+        ensureAudioCtx();
+        if (icon) icon.className = 'fa-solid fa-volume-high';
+        if (label) label.textContent = 'Âm thanh: Bật';
+        playClick();
+        startMusicBox();
+        showToast('Đã bật nhạc Noel & hiệu ứng âm thanh 🎄');
+      } else {
+        if (icon) icon.className = 'fa-solid fa-volume-xmark';
+        if (label) label.textContent = 'Âm thanh: Tắt';
+        stopMusicBox();
+      }
+    }
+
+    // ==================== TRẠNG THÁI & TIỆN ÍCH ====================
+    let orders = [];
+    let cartBoxes = [];
+    let editBoxes = [];
+    let pendingDeleteId = null;
+
+    let db = null;
+    let auth = null;
+    let user = null;
+    let ordersColRef = null;
+    let useFirestore = false;
+
+    function formatVND(amount) {
+      return Number(amount || 0).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function normalizeFlavorName(raw) {
+      const s = String(raw || '').toLowerCase();
+      if (s.includes('sly')) return 'Slytherin';
+      if (s.includes('raven')) return 'Ravenclaw';
+      if (s.includes('huffle')) return 'Hufflepuff';
+      if (s.includes('gryff')) return 'Gryffindor';
+      if (s.includes('hedwig')) return 'Hedwig Letter';
+      if (s.includes('sort')) return 'The Sorting Hat';
+      if (s.includes('9') || s.includes('platform')) return 'Platform 9¾';
+      if (s.includes('butter')) return 'Butterbeer';
+      return raw || 'Slytherin';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('is-open');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove('is-open');
+      m.classList.add('hidden');
+    }
+
+    function switchView(viewName) {
+      const orderView = document.getElementById('view-order');
+      const adminView = document.getElementById('view-admin');
+      if (viewName === 'admin') {
+        orderView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        renderAdminDashboard();
+      } else {
+        adminView.classList.add('hidden');
+        orderView.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function createSnow() {
+      const container = document.getElementById('snow-container');
+      if (!container) return;
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'snow-dot';
+        const size = Math.random() * 4 + 2;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}vw`;
+        dot.style.animationDuration = `${Math.random() * 10 + 10}s`;
+        dot.style.animationDelay = `${Math.random() * 10}s`;
+        container.appendChild(dot);
+      }
+    }
+
+    // ==================== LƯU TRỮ: FIRESTORE + FALLBACK LOCAL ====================
+    function loadLocalOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return INITIAL_ORDERS.map((o, i) => ({ id: o.orderCode || `local-${i}`, ...o }));
+    }
+
+    function saveLocalOrders() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+      } catch (e) {}
+    }
+
+    async function initDataLayer() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const appId = typeof __app_id !== 'undefined' ? __app_id : 'muse-de-siren-2026';
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          db = getFirestore(app);
+          auth = getAuth(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          user = auth.currentUser;
+          if (!user) throw new Error('Auth unavailable');
+
+          ordersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'muse_siren_orders');
+          useFirestore = true;
+
+          const snap = await getDocs(ordersColRef);
+          if (snap.empty) {
+            for (const item of INITIAL_ORDERS) {
+              await setDoc(doc(ordersColRef, item.orderCode), item);
+            }
+          }
+
+          onSnapshot(
+            ordersColRef,
+            (snapshot) => {
+              const list = [];
+              snapshot.forEach((d) => list.push({ id: d.id, ...d.data() }));
+              list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+              orders = list;
+              renderAdminDashboard();
+            },
+            (err) => {
+              console.error('Firestore snapshot error:', err);
+            }
+          );
+          return;
+        }
+      } catch (err) {
+        console.warn('Chuyển sang lưu trữ nội bộ trình duyệt:', err);
+      }
+      useFirestore = false;
+      orders = loadLocalOrders();
+      saveLocalOrders();
+      renderAdminDashboard();
+    }
+
+    // ==================== MENU & ĐẶT HÀNG ====================
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      if (!grid) return;
+      grid.innerHTML = FLAVORS.map((f) => `
+        <div class="rounded-xl p-3.5 bg-white/85 border border-gold/45 hover:border-crimson/60 hover:shadow-md transition flex gap-3 items-start">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 shadow-sm" style="background-color: ${f.color};">
+            <i class="fa-solid ${f.icon} ${f.id === 'hedwig' ? 'text-wood' : 'text-white'}"></i>
+          </div>
+          <div class="min-w-0">
+            <h4 class="font-serifMagic font-bold text-sm text-wood">${escapeHtml(f.name)}</h4>
+            <p class="text-xs text-wood/75 mt-1 leading-relaxed">${escapeHtml(f.desc)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFlavorSelectors() {
+      const selectEl = document.getElementById('box-type-select');
+      const container = document.getElementById('flavor-selectors');
+      if (!selectEl || !container) return;
+      const cfg = BOX_CONFIG[selectEl.value] || BOX_CONFIG['2L'];
+
+      let html = '';
+      for (let i = 0; i < cfg.count; i++) {
+        const defaultIdx = i % FLAVORS.length;
+        html += `
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-wood/80 w-14 shrink-0">Viên ${i + 1}:</span>
+            <select class="box-flavor-pick flex-1 px-2.5 py-2 rounded-lg bg-white border border-gold/55 text-xs sm:text-sm text-wood focus:outline-none focus:ring-2 focus:ring-gold">
+              ${FLAVORS.map((f, idx) => `<option value="${escapeHtml(f.name)}" ${idx === defaultIdx ? 'selected' : ''}>${escapeHtml(f.name)} (${cfg.size})</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+      container.querySelectorAll('select').forEach((sel) => sel.addEventListener('change', playClick));
+    }
+
+    function evaluateGiftStatus() {
+      let totalBalls = 0;
+      let box1Count = 0;
+      cartBoxes.forEach((b) => {
+        totalBalls += (b.items || []).length;
+        if (b.type === '1L') box1Count += 1;
+      });
+      if (box1Count >= 6) {
+        return { type: 'no-gift-box1', totalBalls, box1Count, giftCount: 0 };
+      }
+      if (totalBalls >= 6) {
+        return { type: 'gift', totalBalls, box1Count, giftCount: 1 };
+      }
+      return { type: 'none', totalBalls, box1Count, giftCount: 0 };
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cart-items-list');
+      const countEl = document.getElementById('cart-box-count');
+      if (!list || !countEl) return;
+
+      countEl.textContent = cartBoxes.length;
+
+      if (cartBoxes.length === 0) {
+        list.innerHTML = `
+          <div class="text-xs text-wood/60 italic bg-white/60 border border-dashed border-gold/45 rounded-lg p-3 text-center">
+            Chưa có box nào. Chọn loại box và bấm "Thêm Box Này Vào Đơn".
+          </div>
+        `;
+      } else {
+        list.innerHTML = cartBoxes.map((b, i) => `
+          <div class="bg-white/90 border border-gold/50 rounded-xl p-2.5 flex items-start justify-between gap-2 text-xs">
+            <div>
+              <div class="font-bold text-wood flex items-center gap-2">
+                <span>Box ${i + 1}: ${escapeHtml(b.label)}</span>
+                <span class="text-crimson">${formatVND(b.price)}</span>
+              </div>
+              <p class="text-wood/75 mt-0.5">${escapeHtml(b.items.join(', '))}</p>
+            </div>
+            <button type="button" data-remove-cart="${i}" class="text-crimson/70 hover:text-crimson p-1 cursor-pointer" title="Xóa box">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-remove-cart]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            playClick();
+            const idx = Number(btn.dataset.removeCart);
+            cartBoxes.splice(idx, 1);
+            renderCart();
+          });
+        });
+      }
+
+      // Banner logic tặng 1 viên Secret tự động
+      const banner = document.getElementById('gift-promo-banner');
+      if (banner) {
+        const status = evaluateGiftStatus();
+        if (status.type === 'gift') {
+          banner.className = 'rounded-xl p-3.5 text-xs leading-relaxed border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-medium';
+          banner.innerHTML = `<i class="fa-solid fa-gift text-emerald-600 mr-1.5 text-sm"></i><strong>Yayyyy!</strong> Siren cảm ơn cục vàng nhiều vì đã đặt <strong>${status.totalBalls} viên</strong>. Đơn của bạn được <strong>tặng 1 viên Secret</strong> (0đ) nhé!`;
+        } else if (status.type === 'no-gift-box1') {
+          banner.className = 'rounded-xl p-3.5 text-xs leading-relaxed border-2 border-amber-500 bg-amber-50 text-amber-950 font-medium';
+          banner.innerHTML = `<i class="fa-solid fa-heart text-amber-600 mr-1.5 text-sm"></i>Siren cảm ơn và xin lỗi nhiều vì do giá hộp tăng nên <strong>${status.box1Count} Box 1 viên</strong> sẽ không có vốn để làm viên tặng. Bạn đổi thành các <strong>Box 2 hoặc Box 4</strong> để nhận ngay <strong>1 viên Secret</strong> nhé!`;
+        } else {
+          banner.className = 'hidden';
+          banner.innerHTML = '';
+        }
+      }
+
+      updateCartTotal();
+    }
+
+    function updateCartTotal() {
+      const boxSum = cartBoxes.reduce((sum, b) => sum + b.price, 0);
+      const extraDeco = document.getElementById('extra-deco')?.checked ? 5000 : 0;
+      const totalEl = document.getElementById('order-total-display');
+      if (totalEl) totalEl.textContent = formatVND(boxSum + extraDeco);
+    }
+
+    // ==================== QUẢN LÝ & THỐNG KÊ ====================
+    function renderAdminDashboard() {
+      let totalRevenue = 0;
+      let orderedBalls = 0;
+      let countL = 0;
+      let countM = 0;
+      let giftBalls = 0;
+
+      orders.forEach((o) => {
+        totalRevenue += Number(o.totalPrice || 0);
+        giftBalls += Number(o.giftCount || 0);
+        (o.boxes || []).forEach((b) => {
+          const n = (b.items || []).length;
+          orderedBalls += n;
+          if (b.size === 'L') countL += n;
+          else if (b.size === 'M') countM += n;
+        });
+      });
+
+      document.getElementById('kpi-total-orders').textContent = orders.length;
+      document.getElementById('kpi-ordered-balls').textContent = orderedBalls;
+      document.getElementById('kpi-balls-breakdown').textContent = `${countL} L • ${countM} M`;
+      document.getElementById('kpi-gift-balls').textContent = giftBalls;
+      document.getElementById('kpi-total-make').textContent = `Tổng làm: ${orderedBalls + giftBalls} viên`;
+      document.getElementById('kpi-total-revenue').textContent = formatVND(totalRevenue);
+
+      renderFlavorSummary();
+      renderOrdersCards();
+    }
+
+    function renderFlavorSummary() {
+      const filterDate = document.getElementById('stats-date-filter')?.value || 'ALL';
+      const stats = {};
+      FLAVORS.forEach((f) => { stats[f.name] = { L: 0, M: 0 }; });
+
+      orders.forEach((o) => {
+        if (filterDate !== 'ALL' && o.pickupDate !== filterDate) return;
+        (o.boxes || []).forEach((b) => {
+          (b.items || []).forEach((item) => {
+            const name = normalizeFlavorName(item);
+            if (!stats[name]) stats[name] = { L: 0, M: 0 };
+            if (b.size === 'L') stats[name].L += 1;
+            else if (b.size === 'M') stats[name].M += 1;
+          });
+        });
+      });
+
+      let sumL = 0;
+      let sumM = 0;
+      const tbody = document.getElementById('flavor-summary-tbody');
+      if (tbody) {
+        tbody.innerHTML = Object.entries(stats)
+          .sort((a, b) => (b[1].L + b[1].M) - (a[1].L + a[1].M))
+          .map(([name, c]) => {
+            const total = c.L + c.M;
+            sumL += c.L;
+            sumM += c.M;
+            return `
+              <tr class="hover:bg-parchmentDark/40">
+                <td class="py-2.5 px-4 font-semibold text-wood">${escapeHtml(name)}</td>
+                <td class="py-2.5 px-4 text-center ${c.L > 0 ? 'font-bold text-crimson' : 'text-wood/35'}">${c.L}</td>
+                <td class="py-2.5 px-4 text-center ${c.M > 0 ? 'font-bold text-forest' : 'text-wood/35'}">${c.M}</td>
+                <td class="py-2.5 px-4 text-center font-bold text-wood">${total}</td>
+              </tr>
+            `;
+          }).join('');
+      }
+
+      const tfoot = document.getElementById('flavor-summary-tfoot');
+      if (tfoot) {
+        tfoot.innerHTML = `
+          <tr class="bg-parchmentDark font-bold text-wood border-t-2 border-gold/50">
+            <td class="py-2.5 px-4 font-serifMagic">TỔNG CỘNG</td>
+            <td class="py-2.5 px-4 text-center text-crimson">${sumL} L</td>
+            <td class="py-2.5 px-4 text-center text-forest">${sumM} M</td>
+            <td class="py-2.5 px-4 text-center font-serifMagic text-base">${sumL + sumM}</td>
+          </tr>
+        `;
+      }
+    }
+
+    function renderOrdersCards() {
+      const search = (document.getElementById('search-customer')?.value || '').trim().toLowerCase();
+      const dateFilter = document.getElementById('filter-order-date')?.value || 'ALL';
+      const statusFilter = document.getElementById('filter-order-status')?.value || 'ALL';
+
+      const filtered = orders.filter((o) => {
+        const hay = `${o.customerName || ''} ${o.className || ''} ${o.phone || ''} ${o.orderCode || ''}`.toLowerCase();
+        if (search && !hay.includes(search)) return false;
+        if (dateFilter !== 'ALL' && o.pickupDate !== dateFilter) return false;
+        if (statusFilter !== 'ALL' && o.status !== statusFilter) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('orders-cards-grid');
+      if (!grid) return;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-10 text-center text-wood/60 italic bg-white/50 rounded-xl border border-dashed border-gold/40">Không tìm thấy đơn hàng nào phù hợp.</div>`;
+        return;
+      }
+
+      const statusClasses = {
+        'Chờ xác nhận': 'bg-slate-100 text-slate-700 border-slate-300',
+        'Đang làm': 'bg-amber-100 text-amber-800 border-amber-300',
+        'Đã giao': 'bg-blue-100 text-blue-800 border-blue-300',
+        'Đã thanh toán': 'bg-emerald-100 text-emerald-800 border-emerald-300'
+      };
+
+      grid.innerHTML = filtered.map((o) => {
+        const hasGift = Number(o.giftCount || 0) > 0;
+        const ballCount = (o.boxes || []).reduce((s, b) => s + (b.items || []).length, 0);
+        const statusStyle = statusClasses[o.status] || statusClasses['Chờ xác nhận'];
+
+        return `
+          <div class="${hasGift ? 'gift-order-card' : 'bg-white/90 border border-gold/45'} rounded-2xl p-4 flex flex-col justify-between gap-3 transition shadow-sm hover:shadow-md">
+            <!-- Header thẻ -->
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-serifMagic font-bold text-base text-wood">${escapeHtml(o.customerName)}</span>
+                  ${o.className ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-forest/10 text-forest">${escapeHtml(o.className)}</span>` : ''}
+                  ${hasGift ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-crimson text-goldLight shadow-sm"><i class="fa-solid fa-gift mr-1"></i>Có tặng quà</span>` : ''}
+                </div>
+                <div class="text-xs text-wood/75 mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+                  <span><i class="fa-regular fa-calendar mr-1 text-crimson"></i>${escapeHtml(o.pickupDate || 'Chưa chốt')}</span>
+                  <span><i class="fa-solid fa-cookie-bite mr-1 text-gold"></i>${ballCount} viên${hasGift ? ' + 1 tặng' : ''}</span>
+                  ${o.phone ? `<span><i class="fa-solid fa-phone mr-1 text-forest"></i>${escapeHtml(o.phone)}</span>` : ''}
+                </div>
+              </div>
+              <span class="text-[11px] font-bold text-wood/60 bg-parchmentDark px-2 py-0.5 rounded-md shrink-0">${escapeHtml(o.orderCode || '')}</span>
+            </div>
+
+            <!-- Chi tiết Box -->
+            <div class="space-y-1.5 text-xs bg-white/65 rounded-xl p-3 border border-gold/30">
+              ${(o.boxes || []).map((b, i) => `
+                <div>
+                  <span class="font-bold text-wood">Box ${i + 1} (${escapeHtml(b.label)}):</span>
+                  <span class="text-wood/85">${escapeHtml((b.items || []).join(', '))}</span>
+                </div>
+              `).join('')}
+              ${o.note ? `<div class="pt-1.5 mt-1.5 border-t border-gold/25 text-crimson italic"><strong>Ghi chú:</strong> ${escapeHtml(o.note)}</div>` : ''}
+            </div>
+
+            <!-- Footer thẻ: Tổng tiền + Trạng thái + Sửa + Xóa -->
+            <div class="pt-2 border-t ${hasGift ? 'border-gold/60' : 'border-gold/30'} flex items-center justify-between gap-2 flex-wrap">
+              <span class="font-serifMagic text-lg font-bold text-crimson">${formatVND(o.totalPrice)}</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <select
+                  data-status-id="${escapeHtml(o.id)}"
+                  class="order-status-select px-2.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${statusStyle}"
+                >
+                  <option value="Chờ xác nhận" ${o.status === 'Chờ xác nhận' ? 'selected' : ''}>Chờ xác nhận</option>
+                  <option value="Đang làm" ${o.status === 'Đang làm' ? 'selected' : ''}>Đang làm</option>
+                  <option value="Đã giao" ${o.status === 'Đã giao' ? 'selected' : ''}>Đã giao</option>
+                  <option value="Đã thanh toán" ${o.status === 'Đã thanh toán' ? 'selected' : ''}>Đã thanh toán</option>
+                </select>
+                <button
+                  type="button"
+                  data-edit-id="${escapeHtml(o.id)}"
+                  class="order-edit-btn px-2.5 py-1.5 rounded-lg bg-forest/10 text-forest border border-forest/30 hover:bg-forest hover:text-goldLight text-xs font-bold transition flex items-center gap-1 cursor-pointer"
+                >
+                  <i class="fa-solid fa-pen-to-square"></i> Sửa đơn
+                </button>
+                <button
+                  type="button"
+                  data-delete-id="${escapeHtml(o.id)}"
+                  data-delete-name="${escapeHtml(o.customerName)}"
+                  class="order-delete-btn p-2 rounded-lg text-crimson/75 hover:text-crimson hover:bg-crimson/10 transition cursor-pointer"
+                  title="Xóa đơn"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Gắn sự kiện rõ ràng cho từng nút trong thẻ
+      grid.querySelectorAll('.order-status-select').forEach((sel) => {
+        sel.addEventListener('change', async () => {
+          playClick();
+          await updateOrderStatus(sel.dataset.statusId, sel.value);
+        });
+      });
+
+      grid.querySelectorAll('.order-edit-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playClick();
+          openEditOrderModal(btn.dataset.editId);
+        });
+      });
+
+      grid.querySelectorAll('.order-delete-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playClick();
+          pendingDeleteId = btn.dataset.deleteId;
+          document.getElementById('delete-modal-text').textContent = `Xóa đơn hàng của "${btn.dataset.deleteName}"?`;
+          openModal('delete-confirm-modal');
+        });
+      });
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+      try {
+        if (useFirestore && ordersColRef && user) {
+          await updateDoc(doc(ordersColRef, orderId), { status: newStatus });
+        } else {
+          const target = orders.find((o) => o.id === orderId);
+          if (target) target.status = newStatus;
+          saveLocalOrders();
+          renderOrdersCards();
+        }
+        showToast(`Đã cập nhật: ${newStatus}`);
+      } catch (err) {
+        console.error(err);
+        showToast('Không thể cập nhật trạng thái.');
+      }
+    }
+
+    // ==================== CHỈNH SỬA ĐƠN HÀNG ====================
+    function openEditOrderModal(orderId) {
+      const order = orders.find((o) => o.id === orderId);
+      if (!order) return;
+
+      document.getElementById('edit-order-id').value = order.id;
+      document.getElementById('edit-order-code').textContent = order.orderCode || '';
+      document.getElementById('edit-cust-name').value = order.customerName || '';
+      document.getElementById('edit-cust-class').value = order.className || '';
+      document.getElementById('edit-cust-phone').value = order.phone || '';
+      document.getElementById('edit-pickup-date').value = ['23/12', '24/12', 'Chưa chốt'].includes(order.pickupDate) ? order.pickupDate : 'Chưa chốt';
+      document.getElementById('edit-order-status').value = order.status || 'Chờ xác nhận';
+      document.getElementById('edit-extra-deco').checked = Boolean(order.extraDeco);
+      document.getElementById('edit-gift-toggle').checked = Number(order.giftCount || 0) > 0;
+      document.getElementById('edit-cust-note').value = order.note || '';
+
+      editBoxes = (order.boxes || []).map((b) => {
+        const type = b.type && BOX_CONFIG[b.type] ? b.type : '1L';
+        const cfg = BOX_CONFIG[type];
+        return {
+          type,
+          label: b.label || cfg.label,
+          size: b.size || cfg.size,
+          price: Number(b.price || cfg.price),
+          items: (b.items || []).map((it) => normalizeFlavorName(it))
+        };
+      });
+
+      renderEditBoxes();
+      openModal('edit-order-modal');
+    }
+
+    function renderEditBoxes() {
+      const container = document.getElementById('edit-boxes-container');
+      document.getElementById('edit-box-count').textContent = editBoxes.length;
+
+      if (editBoxes.length === 0) {
+        container.innerHTML = `<div class="text-xs text-wood/65 italic bg-white/70 border border-dashed border-gold/45 rounded-lg p-3 text-center">Chưa có box nào. Bấm "Thêm Box mới" để thêm.</div>`;
+        updateEditTotal();
+        return;
+      }
+
+      container.innerHTML = editBoxes.map((box, bIdx) => `
+        <div class="bg-white/90 border border-gold/50 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-wood">Box ${bIdx + 1}:</span>
+              <select data-edit-box-type="${bIdx}" class="px-2.5 py-1 rounded-lg bg-parchment border border-gold/60 text-xs font-bold text-wood">
+                ${Object.entries(BOX_CONFIG).map(([key, cfg]) => `<option value="${key}" ${box.type === key ? 'selected' : ''}>${cfg.label} (${formatVND(cfg.price)})</option>`).join('')}
+              </select>
+            </div>
+            <button type="button" data-edit-remove-box="${bIdx}" class="text-xs text-crimson hover:underline font-semibold flex items-center gap-1 cursor-pointer">
+              <i class="fa-solid fa-trash-can"></i> Xóa box
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            ${box.items.map((item, iIdx) => `
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-wood/70 w-10 shrink-0">V${iIdx + 1}:</span>
+                <select data-edit-flavor-box="${bIdx}" data-edit-flavor-idx="${iIdx}" class="flex-1 px-2 py-1 rounded-lg bg-white border border-gold/45 text-xs text-wood">
+                  ${FLAVORS.map((f) => `<option value="${escapeHtml(f.name)}" ${item === f.name ? 'selected' : ''}>${escapeHtml(f.name)} (${box.size})</option>`).join('')}
+                </select>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-edit-box-type]').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          playClick();
+          const bIdx = Number(sel.dataset.editBoxType);
+          const cfg = BOX_CONFIG[sel.value];
+          if (!cfg) return;
+          const oldItems = editBoxes[bIdx].items || [];
+          const newItems = Array.from({ length: cfg.count }, (_, i) => oldItems[i] || FLAVORS[i % FLAVORS.length].name);
+          editBoxes[bIdx] = { type: sel.value, label: cfg.label, size: cfg.size, price: cfg.price, items: newItems };
+          renderEditBoxes();
+        });
+      });
+
+      container.querySelectorAll('[data-edit-remove-box]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playClick();
+          editBoxes.splice(Number(btn.dataset.editRemoveBox), 1);
+          renderEditBoxes();
+        });
+      });
+
+      container.querySelectorAll('[data-edit-flavor-box]').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          playClick();
+          const bIdx = Number(sel.dataset.editFlavorBox);
+          const iIdx = Number(sel.dataset.editFlavorIdx);
+          if (editBoxes[bIdx]?.items) editBoxes[bIdx].items[iIdx] = sel.value;
+        });
+      });
+
+      updateEditTotal();
+    }
+
+    function updateEditTotal() {
+      const boxSum = editBoxes.reduce((sum, b) => sum + Number(b.price || 0), 0);
+      const extraDeco = document.getElementById('edit-extra-deco')?.checked ? 5000 : 0;
+      const el = document.getElementById('edit-order-total-display');
+      if (el) el.textContent = formatVND(boxSum + extraDeco);
+    }
+
+    // ==================== XUẤT CSV ====================
+    function exportOrdersCSV() {
+      playClick();
+      const headers = ['Mã đơn', 'Khách hàng', 'Lớp', 'SĐT Zalo', 'Ngày lấy', 'Chi tiết Box', 'Quà tặng', 'Ghi chú', 'Tổng tiền (VNĐ)', 'Trạng thái'];
+      const rows = orders.map((o) => {
+        const boxStr = (o.boxes || []).map((b, bi) => `Box ${bi + 1} (${b.label}): ${(b.items || []).join(', ')}`).join(' | ');
+        return [
+          o.orderCode || '',
+          o.customerName || '',
+          o.className || '',
+          o.phone || '',
+          o.pickupDate || '',
+          boxStr,
+          o.giftCount > 0 ? `Tặng ${o.giftCount} viên` : '',
+          o.note || '',
+          o.totalPrice || 0,
+          o.status || ''
+        ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',');
+      });
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'muse_de_siren_nocturne_yule_2026.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file CSV!');
+    }
+
+    // ==================== GẮN TOÀN BỘ SỰ KIỆN ====================
+    function bindEvents() {
+      // Header buttons
+      document.getElementById('brand-secret-btn')?.addEventListener('click', () => {
+        playClick();
+        document.getElementById('pin-input').value = '';
+        document.getElementById('pin-error').classList.add('hidden');
+        openModal('pin-modal');
+        setTimeout(() => document.getElementById('pin-input')?.focus(), 100);
+      });
+
+      document.getElementById('header-guide-btn')?.addEventListener('click', () => {
+        playClick();
+        openModal('guide-modal');
+      });
+
+      document.getElementById('audio-toggle-btn')?.addEventListener('click', toggleAudio);
+
+      // Đóng modal bằng nút [data-close-modal]
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playClick();
+          closeModal(btn.dataset.closeModal);
+        });
+      });
+
+      // Đóng modal khi bấm ra vùng nền tối
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) {
+            playClick();
+            closeModal(backdrop.id);
+          }
+        });
+      });
+
+      // Xác thực PIN 8386
+      const checkPin = () => {
+        playClick();
+        const val = document.getElementById('pin-input').value.trim();
+        if (val === ADMIN_PIN) {
+          closeModal('pin-modal');
+          switchView('admin');
+          showToast('Đã mở khóa trang Quản lý!');
+        } else {
+          document.getElementById('pin-error').classList.remove('hidden');
+        }
+      };
+      document.getElementById('pin-submit-btn')?.addEventListener('click', checkPin);
+      document.getElementById('pin-input')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          checkPin();
+        }
+      });
+
+      // Admin toolbar
+      document.getElementById('back-to-order-btn')?.addEventListener('click', () => {
+        playClick();
+        switchView('order');
+      });
+      document.getElementById('export-csv-btn')?.addEventListener('click', exportOrdersCSV);
+      document.getElementById('stats-date-filter')?.addEventListener('change', () => { playClick(); renderFlavorSummary(); });
+      document.getElementById('search-customer')?.addEventListener('input', renderOrdersCards);
+      document.getElementById('filter-order-date')?.addEventListener('change', () => { playClick(); renderOrdersCards(); });
+      document.getElementById('filter-order-status')?.addEventListener('change', () => { playClick(); renderOrdersCards(); });
+
+      // Form đặt hàng
+      document.getElementById('box-type-select')?.addEventListener('change', () => { playClick(); renderFlavorSelectors(); });
+      document.getElementById('extra-deco')?.addEventListener('change', () => { playClick(); updateCartTotal(); });
+      document.getElementById('add-box-btn')?.addEventListener('click', () => {
+        playClick();
+        const type = document.getElementById('box-type-select').value;
+        const cfg = BOX_CONFIG[type];
+        const items = Array.from(document.querySelectorAll('.box-flavor-pick')).map((s) => s.value);
+        cartBoxes.push({ type, label: cfg.label, size: cfg.size, price: cfg.price, items });
+        renderCart();
+        showToast(`Đã thêm ${cfg.label} vào đơn!`);
+      });
+      document.getElementById('clear-cart-btn')?.addEventListener('click', () => {
+        playClick();
+        cartBoxes = [];
+        renderCart();
+      });
+
+      // Chọn ngày lấy (chỉ 23/12 hoặc 24/12)
+      document.querySelectorAll('.date-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playClick();
+          document.querySelectorAll('.date-pill').forEach((b) => {
+            b.className = 'date-pill py-2.5 px-3 rounded-xl text-sm font-bold border border-gold/55 bg-white/85 text-wood hover:bg-parchmentDark transition cursor-pointer';
+          });
+          btn.className = 'date-pill py-2.5 px-3 rounded-xl text-sm font-bold border border-crimson bg-crimson text-parchment shadow-sm transition cursor-pointer';
+          document.getElementById('cust-date').value = btn.dataset.date;
+        });
+      });
+
+      // Submit đơn hàng mới
+      document.getElementById('order-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        playClick();
+
+        const customerName = document.getElementById('cust-name').value.trim();
+        const className = document.getElementById('cust-class').value.trim();
+        const phone = document.getElementById('cust-phone').value.trim();
+        const pickupDate = document.getElementById('cust-date').value;
+
+        if (!customerName || !className || !phone) {
+          showToast('Vui lòng điền đủ Tên, Lớp và SĐT Zalo!');
+          return;
+        }
+        if (cartBoxes.length === 0) {
+          showToast('Vui lòng thêm ít nhất 1 Box vào đơn hàng!');
+          return;
+        }
+
+        const extraDeco = document.getElementById('extra-deco').checked;
+        let note = document.getElementById('cust-note').value.trim();
+        if (extraDeco && !note.toLowerCase().includes('trang trí')) {
+          note = note ? `${note} | Trang trí thêm (+5K)` : 'Trang trí thêm (+5K)';
+        }
+
+        const giftStatus = evaluateGiftStatus();
+        const totalPrice = cartBoxes.reduce((s, b) => s + b.price, 0) + (extraDeco ? 5000 : 0);
+        const orderCode = `MS-${String(orders.length + 1).padStart(3, '0')}`;
+
+        const newOrder = {
+          orderCode,
+          customerName,
+          className,
+          phone,
+          pickupDate,
+          boxes: cartBoxes.map((b) => ({ ...b, items: [...b.items] })),
+          extraDeco,
+          note,
+          giftCount: giftStatus.giftCount,
+          totalPrice,
+          status: 'Chờ xác nhận',
+          createdAt: Date.now()
+        };
+
+        const btn = document.getElementById('submit-order-btn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang gửi đơn...';
+
+        try {
+          if (useFirestore && ordersColRef && user) {
+            await addDoc(ordersColRef, newOrder);
+          } else {
+            orders.push({ id: `local-${Date.now()}`, ...newOrder });
+            saveLocalOrders();
+            renderAdminDashboard();
+          }
+
+          document.getElementById('modal-order-summary').innerHTML = `
+            <div class="flex justify-between"><strong>Mã đơn:</strong><span class="text-crimson font-bold">${escapeHtml(orderCode)}</span></div>
+            <div class="flex justify-between"><strong>Tên:</strong><span>${escapeHtml(customerName)}</span></div>
+            <div class="flex justify-between"><strong>Lớp:</strong><span>${escapeHtml(className)}</span></div>
+            <div class="flex justify-between"><strong>SĐT Zalo:</strong><span>${escapeHtml(phone)}</span></div>
+            <div class="flex justify-between"><strong>Ngày lấy:</strong><span class="font-bold text-crimson">${escapeHtml(pickupDate)}</span></div>
+            <div class="pt-2 border-t border-gold/30">
+              <strong>Chi tiết Box:</strong>
+              <ul class="list-disc list-inside text-xs mt-1 space-y-1">
+                ${newOrder.boxes.map((b, i) => `<li>Box ${i + 1} (${escapeHtml(b.label)}): ${escapeHtml(b.items.join(', '))}</li>`).join('')}
+              </ul>
+            </div>
+            ${newOrder.giftCount > 0 ? `<div class="bg-amber-100 text-amber-900 rounded-lg px-2.5 py-1.5 text-xs font-bold">🎁 Quà tặng: Tặng 1 viên Secret (0đ)</div>` : ''}
+            ${note ? `<div class="text-xs italic text-wood/80"><strong>Ghi chú:</strong> ${escapeHtml(note)}</div>` : ''}
+            <div class="flex justify-between pt-2 border-t border-gold/30 text-base font-bold">
+              <span>Tổng tiền:</span>
+              <span class="text-crimson">${formatVND(totalPrice)}</span>
+            </div>
+          `;
+          openModal('order-success-modal');
+
+          document.getElementById('order-form').reset();
+          cartBoxes = [];
+          renderCart();
+        } catch (err) {
+          console.error(err);
+          showToast('Có lỗi khi gửi đơn, vui lòng thử lại!');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Gửi Đơn Đặt Hàng';
+        }
+      });
+
+      // Modal Sửa đơn hàng
+      document.getElementById('edit-add-box-btn')?.addEventListener('click', () => {
+        playClick();
+        const cfg = BOX_CONFIG['1L'];
+        editBoxes.push({ type: '1L', label: cfg.label, size: cfg.size, price: cfg.price, items: ['Slytherin'] });
+        renderEditBoxes();
+      });
+      document.getElementById('edit-extra-deco')?.addEventListener('change', () => { playClick(); updateEditTotal(); });
+      document.getElementById('edit-order-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        playClick();
+        const orderId = document.getElementById('edit-order-id').value;
+        const customerName = document.getElementById('edit-cust-name').value.trim();
+        if (!customerName || editBoxes.length === 0) {
+          showToast('Cần có tên khách hàng và ít nhất 1 Box!');
+          return;
+        }
+        const extraDeco = document.getElementById('edit-extra-deco').checked;
+        const giftCount = document.getElementById('edit-gift-toggle').checked ? 1 : 0;
+        const totalPrice = editBoxes.reduce((s, b) => s + Number(b.price || 0), 0) + (extraDeco ? 5000 : 0);
+
+        const updatedFields = {
+          customerName,
+          className: document.getElementById('edit-cust-class').value.trim(),
+          phone: document.getElementById('edit-cust-phone').value.trim(),
+          pickupDate: document.getElementById('edit-pickup-date').value,
+          status: document.getElementById('edit-order-status').value,
+          boxes: editBoxes.map((b) => ({ ...b, items: [...b.items] })),
+          extraDeco,
+          giftCount,
+          note: document.getElementById('edit-cust-note').value.trim(),
+          totalPrice
+        };
+
+        try {
+          if (useFirestore && ordersColRef && user) {
+            await updateDoc(doc(ordersColRef, orderId), updatedFields);
+          } else {
+            const idx = orders.findIndex((o) => o.id === orderId);
+            if (idx !== -1) orders[idx] = { ...orders[idx], ...updatedFields };
+            saveLocalOrders();
+            renderAdminDashboard();
+          }
+          closeModal('edit-order-modal');
+          showToast(`Đã lưu chỉnh sửa đơn của ${customerName}!`);
+        } catch (err) {
+          console.error(err);
+          showToast('Không thể lưu chỉnh sửa!');
+        }
+      });
+
+      // Xác nhận xóa đơn
+      document.getElementById('confirm-delete-btn')?.addEventListener('click', async () => {
+        playClick();
+        if (!pendingDeleteId) return;
+        try {
+          if (useFirestore && ordersColRef && user) {
+            await deleteDoc(doc(ordersColRef, pendingDeleteId));
+          } else {
+            orders = orders.filter((o) => o.id !== pendingDeleteId);
+            saveLocalOrders();
+            renderAdminDashboard();
+          }
+          showToast('Đã xóa đơn hàng.');
+        } catch (err) {
+          console.error(err);
+          showToast('Không thể xóa đơn hàng.');
+        } finally {
+          pendingDeleteId = null;
+          closeModal('delete-confirm-modal');
+        }
+      });
+    }
+
+    // ==================== KHỞI CHẠY ====================
+    createSnow();
+    renderMenu();
+    renderFlavorSelectors();
+    renderCart();
+    bindEvents();
+    initDataLayer();
+  </script>
+</body>
+</html>
